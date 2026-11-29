@@ -28,6 +28,8 @@ export namespace ctext {
 
 		bool MiscDisableFieldActionIndicator;
 
+		bool MoviesEnableTriggers;
+
 		bool ModsEnabled;
 		bool ModsEnableCtpLoading;
 		std::vector<std::string> ModsLoadOrder;
@@ -58,6 +60,8 @@ export namespace ctext {
 			FontFixedFontSize = Read(cfg, "font", "fixed_font_size", 16);
 
 			MiscDisableFieldActionIndicator = Read(cfg, "misc", "disable_field_action_indicator", true);
+
+			MoviesEnableTriggers = Read(cfg, "movies", "enable_triggers", true);
 
 			ModsEnabled = Read(cfg, "mods", "enabled", true);
 			ModsEnableCtpLoading = Read(cfg, "mods", "enable_ctp_loading", true);
