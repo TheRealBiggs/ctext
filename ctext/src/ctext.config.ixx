@@ -35,27 +35,45 @@ export namespace ctext {
 
 	private:
 		Config() {
-			std::ifstream file("ctext.json");
-			auto cfg = nlohmann::json::parse(file, nullptr, true, true, true);
+			// A ctext.json from an older release may lack newer settings (or be missing/invalid entirely). Fall back to
+			// the defaults shipped in res/ctext.json instead of throwing, which would crash the game at startup.
+			nlohmann::json cfg = nlohmann::json::object();
 
-			FixesRevertDiagonalMovement = cfg["fixes"]["revert_diagonal_movement"];
-			FixesFixBgmResumeAfterBattle = cfg["fixes"]["fix_bgm_resume_after_battle"];
+			try {
+				std::ifstream file("ctext.json");
+				cfg = nlohmann::json::parse(file, nullptr, true, true, true);
+			} catch (const std::exception&) {
+				cfg = nlohmann::json::object();
+			}
 
-			GraphicsForceNearestFilter = cfg["graphics"]["force_nearest_filter"];
+			FixesRevertDiagonalMovement = Read(cfg, "fixes", "revert_diagonal_movement", true);
+			FixesFixBgmResumeAfterBattle = Read(cfg, "fixes", "fix_bgm_resume_after_battle", true);
 
-			FontForceNearestFilter = cfg["font"]["force_nearest_filter"];
-			FontUseCustomFont = cfg["font"]["use_custom_font"];
-			FontCustomFont = cfg["font"]["custom_font"];
-			FontUseFixedFontSize = cfg["font"]["use_fixed_font_size"];
-			FontFixedFontSize = cfg["font"]["fixed_font_size"];
+			GraphicsForceNearestFilter = Read(cfg, "graphics", "force_nearest_filter", true);
 
-			MiscDisableFieldActionIndicator = cfg["misc"]["disable_field_action_indicator"];
+			FontForceNearestFilter = Read(cfg, "font", "force_nearest_filter", true);
+			FontUseCustomFont = Read(cfg, "font", "use_custom_font", true);
+			FontCustomFont = Read(cfg, "font", "custom_font", std::string("ChronoType.ttf"));
+			FontUseFixedFontSize = Read(cfg, "font", "use_fixed_font_size", true);
+			FontFixedFontSize = Read(cfg, "font", "fixed_font_size", 16);
 
-			ModsEnabled = cfg["mods"]["enabled"];
-			ModsEnableCtpLoading = cfg["mods"]["enable_ctp_loading"];
-			ModsLoadOrder = cfg["mods"]["load_order"];
+			MiscDisableFieldActionIndicator = Read(cfg, "misc", "disable_field_action_indicator", true);
 
-			file.close();
+			ModsEnabled = Read(cfg, "mods", "enabled", true);
+			ModsEnableCtpLoading = Read(cfg, "mods", "enable_ctp_loading", true);
+			ModsLoadOrder = Read(cfg, "mods", "load_order", std::vector<std::string>());
+		}
+
+		template <typename T>
+		static T Read(const nlohmann::json& cfg, const char* section, const char* key, T fallback) {
+			if (!cfg.contains(section) || !cfg[section].is_object() || !cfg[section].contains(key))
+				return fallback;
+
+			try {
+				return cfg[section][key].get<T>();
+			} catch (const std::exception&) {
+				return fallback;  // wrong type in ctext.json
+			}
 		}
 	};
 }
