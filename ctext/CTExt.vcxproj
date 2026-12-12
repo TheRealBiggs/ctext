@@ -108,6 +108,7 @@
     </ClCompile>
     <ClCompile Include="src\ctext.audio_manager.ixx" />
     <ClCompile Include="src\ctext.config.ixx" />
+    <ClCompile Include="src\ctext.movies.ixx" />
     <ClCompile Include="src\ctext.ma_sound_task.ixx" />
     <ClCompile Include="src\ctext.script_manager.ixx" />
     <ClCompile Include="src\ctext.singleton.ixx" />
@@ -153,6 +154,9 @@
     <ClCompile Include="src\hooks\ctext.hooks.name_input_scene.ixx" />
     <ClCompile Include="src\dllmain.cpp" />
     <ClCompile Include="src\hooks\ctext.hooks.field_impl.ixx" />
+    <ClCompile Include="src\hooks\ctext.hooks.movie.ixx" />
+    <ClCompile Include="src\hooks\ctext.hooks.movie_textbox.ixx" />
+    <ClCompile Include="src\hooks\ctext.hooks.movie_staff_roll.ixx" />
     <ClCompile Include="src\hooks\ctext.hooks.ixx" />
     <ClCompile Include="src\hooks\ctext.hooks.sqex_logo_scene.ixx" />
     <ClCompile Include="src\io\ctext.io.filesystem_file_entry.ixx" />

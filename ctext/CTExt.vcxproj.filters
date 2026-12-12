@@ -132,6 +132,15 @@
     <ClCompile Include="src\hooks\ctext.hooks.field_impl.ixx">
       <Filter>Source Files\hooks</Filter>
     </ClCompile>
+    <ClCompile Include="src\hooks\ctext.hooks.movie.ixx">
+      <Filter>Source Files\hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hooks\ctext.hooks.movie_textbox.ixx">
+      <Filter>Source Files\hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hooks\ctext.hooks.movie_staff_roll.ixx">
+      <Filter>Source Files\hooks</Filter>
+    </ClCompile>
     <ClCompile Include="src\hooks\ctext.hooks.ixx">
       <Filter>Source Files\hooks</Filter>
     </ClCompile>
@@ -166,6 +175,9 @@
       <Filter>Deps</Filter>
     </ClCompile>
     <ClCompile Include="src\ctext.config.ixx">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ctext.movies.ixx">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\hooks\ctext.hooks.ctr.resource_manager.ixx">

@@ -11,6 +11,7 @@ CTExt is a replacement sqlite3.dll for the PC port of Chrono Trigger. Its main g
 * Fixes the diagonal movement stutter bug by reverting to the original behaviour.
 * Fixes the bug with music not resuming after a battle.
 * Adds modding capabilities via loose files or by loading CTP files.
+* Lets mods play extra movies at points in the game, such as after a given line of dialogue or after the staff roll.
 * Allows users to disable linear filtering on text and sprites to achieve a pixelated look.
 * Enables font replacement and forcing a fixed font size for all text.
 * Adds the ability to play audio during character dialogue. This feature was developed for [Echo-S CT](https://www.youtube.com/watch?v=hBHh6A83HHc) to enable voice acting.
@@ -32,6 +33,30 @@ If you choose to compile CTExt yourself, you will need to rename Chrono Trigger'
 ## How do I uninstall it?
 
 Delete `sqlite3.dll` from your Chrono Trigger installation folder and rename `sqlite3.orig.dll` to `sqlite3.dll`, or remove the `ctext.dll` entry in `loader.cfg`.
+
+## How do I add movies with a mod?
+
+A mod listed in `load_order` can include an `fmv.json` file that tells CTExt when to play the mod's own movies. Movies use the game's `.dat` movie format (the same as `001.dat` to `008.dat`) and are loaded from the mod's folder, so the game's own movies are never replaced.
+
+```
+mods\my-movie-mod\
+    fmv.json
+    movies\example.dat
+```
+
+```json
+{
+	"triggers": [
+		{ "type": "after_textbox", "location": 347, "line": 33, "movie": "movies/example.dat" },
+		{ "type": "after_staff_roll", "movie": "movies/ending.dat" }
+	]
+}
+```
+
+* `after_textbox` plays the movie when the given textbox closes, then the scene continues. `location` is the event script number (`Game/field/atel/Atel_NNNN.dat`) and `line` is the textbox's line number in that location's message file. Debug builds of CTExt log every textbox as `textbox <line> in location <location>` (in the console and in `ctext_movies.log`), which makes these easy to find.
+* `after_staff_roll` plays the movie after the ending's staff roll, then the game continues as normal.
+
+If a movie file is missing, its trigger is ignored and the game plays as normal. If two mods use the same trigger, the mod higher in `load_order` wins. Triggers can be turned off with `movies/enable_triggers` in `ctext.json`.
 
 ## What are all these files?
 
