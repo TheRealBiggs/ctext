@@ -138,6 +138,9 @@
     <ClCompile Include="src\hooks\ctext.hooks.movie_textbox.ixx">
       <Filter>Source Files\hooks</Filter>
     </ClCompile>
+    <ClCompile Include="src\hooks\ctext.hooks.movie_staff_roll.ixx">
+      <Filter>Source Files\hooks</Filter>
+    </ClCompile>
     <ClCompile Include="src\hooks\ctext.hooks.ixx">
       <Filter>Source Files\hooks</Filter>
     </ClCompile>

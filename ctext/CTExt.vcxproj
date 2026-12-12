@@ -156,6 +156,7 @@
     <ClCompile Include="src\hooks\ctext.hooks.field_impl.ixx" />
     <ClCompile Include="src\hooks\ctext.hooks.movie.ixx" />
     <ClCompile Include="src\hooks\ctext.hooks.movie_textbox.ixx" />
+    <ClCompile Include="src\hooks\ctext.hooks.movie_staff_roll.ixx" />
     <ClCompile Include="src\hooks\ctext.hooks.ixx" />
     <ClCompile Include="src\hooks\ctext.hooks.sqex_logo_scene.ixx" />
     <ClCompile Include="src\io\ctext.io.filesystem_file_entry.ixx" />

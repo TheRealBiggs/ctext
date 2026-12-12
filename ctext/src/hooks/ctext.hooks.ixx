@@ -9,6 +9,7 @@ import :ctr.resource_manager;
 import :detchman_resource;
 import :field_impl;
 import :movie;
+import :movie_staff_roll;
 import :movie_textbox;
 import :msg_window;
 import :name_input_scene;
@@ -30,6 +31,7 @@ export namespace ctext::hooks {
 		EnableDetchmanResourceHooks();
 		EnableFieldImplHooks();
 		EnableMovieHooks();
+		EnableMovieStaffRollHooks();
 		EnableMovieTextboxHooks();
 		EnableRenderHooks();
 		EnableSoundManagerHooks();
